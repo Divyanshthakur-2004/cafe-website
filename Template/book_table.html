@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block class %}class="sub_page"{% endblock class %}
+{% block table_status %}active{% endblock table_status %}
+{% block main %}
+
+<!-- book section -->
+<section class="book_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>
+        Book A Table
+      </h2>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form_container">
+          <!-- Display messages here -->
+          {% if messages %}
+          <div class="alert alert-info">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <form action="{% url 'Book_Table' %}" method='POST'>{% csrf_token %}
+            <div>
+              <input type="text" class="form-control" name="user_name" required placeholder="Your Name" />
+            </div>
+            <div>
+              <input type="text" class="form-control" name="phone_number" required placeholder="Phone Number" />
+            </div>
+            <div>
+              <input type="email" class="form-control" name="user_email" placeholder="Your Email" />
+            </div>
+            <div>
+              <select class="form-control nice-select wide" required name="total_person">
+                <option value="" disabled selected>
+                  How many persons?
+                </option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div>
+              <input type="date" required name="booking_data" class="form-control">
+            </div>
+            <div class="btn_box">
+              <button>
+                Book Now
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+    
+<script>
+function initMap() {
+  // Set the location of restaurant
+  var restaurantLocation = { lat: 31.691858, lng: 76.519383 }; 
+
+  // Create the map centered on the restaurant
+  var map = new google.maps.Map(document.getElementById('googleMap'), {
+    zoom: 14,  // Set zoom level
+    center: restaurantLocation  // Set map's center
+  });
+
+  // Add a marker at the restaurant's location
+  var marker = new google.maps.Marker({
+    position: restaurantLocation,
+    map: map,
+    title: 'Celebration Cafe' 
+  });
+}
+</script>
+
+{% endblock main %}
